@@ -2,10 +2,11 @@
 
 > **Document Revision:** 1.0  
 > **Platform:** 3.5-inch Sub-250g Freestyle Quad-X FPV Drone (`ESP32-S3` + `ICM-42688-P` / `MPU6050` + 6-DoF Digital Twin)  
-> **Companion PDF:** [`ESP32_S3_FPV_Drone_Complete_Manual.pdf`](ESP32_S3_FPV_Drone_Complete_Manual.pdf)  
-> **3D Digital Twin:** [`hardware/ESP32_S3_FPV_Quadcopter.glb`](hardware/ESP32_S3_FPV_Quadcopter.glb) & [`blender/fpv_drone_sim.blend`](blender/fpv_drone_sim.blend)
+> **Companion PDF:** [`ESP32_S3_FPV_Drone_Complete_Manual.pdf`](ESP32_S3_FPV_Drone_Complete_Manual.pdf) | **A3 CAD Blueprints:** [`hardware/freecad/Drone_Blueprints.pdf`](hardware/freecad/Drone_Blueprints.pdf)  
+> **Parametric CAD & STEP:** [`hardware/freecad/Drone.FCStd`](hardware/freecad/Drone.FCStd) · [`hardware/freecad/Drone.step`](hardware/freecad/Drone.step)  
+> **3D Digital Twin:** [`hardware/ESP32_S3_FPV_Quadcopter.glb`](hardware/ESP32_S3_FPV_Quadcopter.glb) · [Sketchfab Interactive 3D](https://sketchfab.com/3d-models/esp32-s3-35-fpv-quadcopter-digital-twin-0c1b62afd65a48caa55ac5fee5b18a7b) · [`blender/fpv_drone_sim.blend`](blender/fpv_drone_sim.blend)
 
-![Hero 3.5-inch ESP32-S3 FPV Quadcopter](renders/images/render_hero_closeup.png)
+![Exploded 3.5-inch ESP32-S3 FPV Quadcopter](hardware/freecad/renders/drone_exploded.png)
 
 ---
 

@@ -1,0 +1,61 @@
+"""
+Apply CAD material colors and transparency to the active FreeCAD Drone document.
+Run via FreeCAD GUI: Macro -> Macros... -> Apply_Drone_Colors.FCMacro -> Execute
+(Or run build_drone_freecad.py directly inside FreeCAD GUI.)
+"""
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+COLORS = {
+    "carbon": (0.10, 0.11, 0.13),
+    "red_alu": (0.78, 0.09, 0.09),
+    "steel": (0.72, 0.74, 0.78),
+    "gunmetal": (0.20, 0.22, 0.25),
+    "gold": (0.85, 0.65, 0.18),
+    "solder": (0.75, 0.77, 0.80),
+    "copper": (0.82, 0.38, 0.14),
+    "tpu": (0.92, 0.26, 0.04),
+    "pcb_blue": (0.06, 0.22, 0.58),
+    "pcb_black": (0.08, 0.09, 0.10),
+    "cap_black": (0.10, 0.10, 0.12),
+    "lipo_blue": (0.10, 0.30, 0.75),
+    "strap": (0.14, 0.14, 0.16),
+    "rubber": (0.12, 0.12, 0.13),
+    "wire_red": (0.82, 0.10, 0.10),
+    "wire_black": (0.09, 0.09, 0.10),
+    "wire_dark": (0.22, 0.24, 0.28),
+    "xt30_yellow": (0.95, 0.78, 0.08),
+    "white_plastic": (0.90, 0.90, 0.90),
+    "prop_green": (0.12, 0.75, 0.28),
+    "lens_glass": (0.12, 0.32, 0.45),
+    "led_green": (0.10, 0.95, 0.25),
+    "led_cyan": (0.10, 0.85, 0.95),
+    "led_rear": (0.95, 0.12, 0.08),
+}
+
+
+def main():
+    doc = App.ActiveDocument
+    if doc is None:
+        App.Console.PrintError("No active FreeCAD document. Open Drone.FCStd first.\n")
+        return
+
+    colored = 0
+    for obj in doc.Objects:
+        if obj.ViewObject is None:
+            continue
+        key = getattr(obj, "MaterialKey", None)
+        if key in COLORS:
+            obj.ViewObject.ShapeColor = COLORS[key]
+            obj.ViewObject.Transparency = int(getattr(obj, "TransparencyPct", 0))
+            colored += 1
+
+    if Gui.ActiveDocument and Gui.ActiveDocument.ActiveView:
+        Gui.ActiveDocument.ActiveView.viewIsometric()
+        Gui.SendMsgToActiveView("ViewFit")
+
+    App.Console.PrintMessage(f"Applied colors to {colored} Drone parts. Save (Ctrl+S) to persist colors.\n")
+
+
+main()
