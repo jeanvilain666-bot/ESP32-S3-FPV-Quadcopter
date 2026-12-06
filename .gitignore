@@ -6,6 +6,8 @@ __pycache__/
 *.pyo
 *.blend1
 *.blend2
+*.FCBak
+_backups/
 *.swp
 *.swo
 .DS_Store
