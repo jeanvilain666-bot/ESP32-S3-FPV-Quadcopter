@@ -8,6 +8,7 @@
 A modular, scratch-built **C++17 FPV quadcopter flight controller & 6-DoF Digital Twin** where the **exact same flight control library (`lib/flight_core/`)** runs on a \$7 **ESP32-S3** microcontroller *and* inside a real-time 6-DoF rigid-body simulator driving live Hardware-in-the-Loop (HIL) mirroring and path-traced Cycles OptiX renders in Blender 5.1.
 
 - **Complete Piece-by-Piece User Manual (All 37 Part Groups `D-01`–`D-37`):** [`USER_MANUAL.md`](USER_MANUAL.md) | Printable PDF: [`ESP32_S3_FPV_Drone_Complete_Manual.pdf`](ESP32_S3_FPV_Drone_Complete_Manual.pdf)
+- **Interactive 3D Model on Sketchfab (Free CC BY 4.0 Download):** https://sketchfab.com/3d-models/esp32-s3-35-fpv-quadcopter-digital-twin-0c1b62afd65a48caa55ac5fee5b18a7b ([`https://skfb.ly/pRnpX`](https://skfb.ly/pRnpX))
 - **Standalone 3D Model (`.glb`):** [`hardware/ESP32_S3_FPV_Quadcopter.glb`](hardware/ESP32_S3_FPV_Quadcopter.glb) (249 meshes, uncompressed glTF 2.0, CC BY 4.0)
 - **3D-Printable & CNC Hardware:** [`hardware/stl/`](hardware/stl/) (`carbon_frame_35inch_plates.stl`, TPU arm skids, camera cage & antenna mount)
 
