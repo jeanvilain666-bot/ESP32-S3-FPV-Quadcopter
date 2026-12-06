@@ -307,9 +307,9 @@ def build_pdf():
     ))
     story.append(Spacer(1, 0.50 * inch))
     story.append(figure_block(
-        os.path.join(IMG_DIR, "render_hero_closeup.png"),
-        "<b>Figure 1.1</b> — Path-traced Cycles digital twin of the 3.5\" True-X ESP32-S3 freestyle quadcopter "
-        "(165 mm diagonal wheelbase, 1404 3800 KV motors, 3.5\" tri-blade airfoil props, 4S 850 mAh LiPo).",
+        os.path.join(IMG_DIR, "render_hero_closeup_freecad.png"),
+        "<b>Figure 1.1</b> — Path-traced Cycles golden-hour flight render of the FreeCAD 26.3 parametric CAD model "
+        "(<font face='DVM'>Drone.FCStd</font>: 165 mm True-X 3K carbon frame, 1404 3800 KV motors, 3.5\" tri-blade props, 4S 850 mAh LiPo).",
         st, max_w=CONTENT_W, max_h=3.45 * inch,
     ))
 
