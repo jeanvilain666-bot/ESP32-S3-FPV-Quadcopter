@@ -1,0 +1,61 @@
+name: Automated Flight Certification Suite
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  certify:
+    name: Flight Core & 6-DoF Certification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build flight_core, tests, sim & certification suite
+        run: cmake --build build --config Release
+
+      - name: Run C++17 unit tests & 6-DoF certification gauntlet (CTest)
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Generate Automated Flight Certification Report (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          ./build/sim_stress_test \
+            --report-json build/certification_report.json \
+            --report-md build/certification_report.md
+          cat build/certification_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate Automated Flight Certification Report (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\build\Release\sim_stress_test.exe `
+            --report-json build\certification_report.json `
+            --report-md build\certification_report.md
+          Get-Content build\certification_report.md | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
+      - name: Verify HIL Bridge & Dynamic Notch Scenarios (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\build\Release\sim_scenarios.exe .
+          python tools\hil_bridge.py --self-test
+
+      - name: Upload Flight Certification Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight-certification-${{ matrix.os }}
+          path: |
+            build/certification_report.json
+            build/certification_report.md

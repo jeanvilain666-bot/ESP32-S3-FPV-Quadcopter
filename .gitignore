@@ -1,0 +1,16 @@
+.pio/
+.vscode/
+build/
+__pycache__/
+*.pyc
+*.pyo
+*.blend1
+*.blend2
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+upbge_game/flight_core_sim.dll
+renders/audio/*.wav
+blender/_telemetry_frames/
+_verify_*.png
